@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Student Dashboard</h1>
+
+    <button onclick="window.location='myapplications.html'">
+        My Applications
+    </button>
+
+    <button onclick="logout()">Logout</button>
+</header>
+
+<h2 id="welcome"></h2>
+
+<!-- ADD THIS -->
+<div class="stat-box">
+    <h2 id="companyCount"></h2>
+    <p>Available Companies</p>
+</div>
+
+<div class="search-box">
+    <input type="text"
+           id="search"
+           placeholder="Search Company"
+           onkeyup="searchCompany()">
+</div>
+
+<div id="companyList"></div>
+
+<script src="script.js"></script>
+
+<script>
+    let user =
+    JSON.parse(
+    localStorage.getItem("loggedInUser")
+    );
+
+    document.getElementById("welcome")
+    .innerHTML =
+    "Welcome, " + user.name;
+
+    let companies =
+    JSON.parse(
+    localStorage.getItem("companies")
+    );
+
+    document.getElementById("companyCount")
+    .innerHTML =
+    companies.length;
+
+    displayCompanies();
+</script>
+
+</body>
+</html>
